@@ -56,19 +56,20 @@ func (s *shard) removeExpired() {
 }
 
 func (c *Cache) Set(key string, val string, ttl time.Duration) {
+	it := item{val, time.Now().Add(ttl)}
 	s := c.getShard(key)
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	s.data[key] = item{val, time.Now().Add(ttl)}
+	s.data[key] = it
 }
 
 func (c *Cache) Get(key string) (string, bool) {
 	s := c.getShard(key)
 	s.mu.RLock()
-	defer s.mu.RUnlock()
-
 	v, ok := s.data[key]
+	s.mu.RUnlock()
+
 	if !ok || time.Now().After(v.expiresAt) {
 		return "", false
 	}
