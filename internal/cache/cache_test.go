@@ -194,7 +194,7 @@ func newFilledCache(b *testing.B, keys []string, interval time.Duration) *cache.
 
 func BenchmarkCache_Get(b *testing.B) {
 	keys := numberedKeys(keysCount)
-	c := newFilledCache(b, keys, 5*time.Millisecond)
+	c := newFilledCache(b, keys, time.Hour)
 	b.ReportAllocs()
 	b.ResetTimer()
 
@@ -209,7 +209,7 @@ func BenchmarkCache_Get(b *testing.B) {
 
 func BenchmarkCache_Set(b *testing.B) {
 	keys := numberedKeys(keysCount)
-	c := newFilledCache(b, keys, 5*time.Millisecond)
+	c := newFilledCache(b, keys, time.Hour)
 	b.ReportAllocs()
 	b.ResetTimer()
 
@@ -224,7 +224,7 @@ func BenchmarkCache_Set(b *testing.B) {
 
 func BenchmarkCache_ReadHeavy(b *testing.B) {
 	keys := numberedKeys(keysCount)
-	c := newFilledCache(b, keys, 5*time.Millisecond)
+	c := newFilledCache(b, keys, time.Hour)
 	b.ReportAllocs()
 	b.ResetTimer()
 
