@@ -1,4 +1,4 @@
-package cache_test
+package ttlcache_test
 
 import (
 	"context"
@@ -10,7 +10,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
-	"cachettl/internal/cache"
+	"cachettl/internal/ttlcache"
 )
 
 type entry struct {
@@ -102,7 +102,7 @@ func TestCache(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
-				c, err := cache.New(t.Context(), tt.interval)
+				c, err := ttlcache.New(t.Context(), tt.interval)
 				require.NoError(t, err)
 
 				for _, e := range tt.before {
@@ -137,9 +137,9 @@ func TestNew_InvalidInterval(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			c, err := cache.New(t.Context(), tt.interval)
+			c, err := ttlcache.New(t.Context(), tt.interval)
 
-			require.ErrorIs(t, err, cache.ErrInvalidInterval)
+			require.ErrorIs(t, err, ttlcache.ErrInvalidInterval)
 			require.Nil(t, c)
 		})
 	}
@@ -147,7 +147,7 @@ func TestNew_InvalidInterval(t *testing.T) {
 
 func TestCache_ConcurrentAccess(t *testing.T) {
 	synctest.Test(t, func(t *testing.T) {
-		c, err := cache.New(t.Context(), time.Millisecond)
+		c, err := ttlcache.New(t.Context(), time.Millisecond)
 		require.NoError(t, err)
 
 		var wg sync.WaitGroup
@@ -180,11 +180,11 @@ func TestCache_ConcurrentAccess(t *testing.T) {
 
 const keysCount = 1 << 16
 
-func newFilledCache(b *testing.B, keys []string, interval time.Duration) *cache.Cache {
+func newFilledCache(b *testing.B, keys []string, interval time.Duration) *ttlcache.Cache {
 	ctx, cancel := context.WithCancel(context.Background())
 	b.Cleanup(cancel)
 
-	c, err := cache.New(ctx, interval)
+	c, err := ttlcache.New(ctx, interval)
 	require.NoError(b, err)
 	for _, k := range keys {
 		c.Set(k, "val", time.Hour)

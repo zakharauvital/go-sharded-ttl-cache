@@ -7,14 +7,14 @@ import (
 	"syscall"
 	"time"
 
-	"cachettl/internal/cache"
+	"cachettl/internal/ttlcache"
 )
 
 func main() {
 	ctx, cancel := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer cancel()
 
-	c, err := cache.New(ctx, 100*time.Millisecond)
+	c, err := ttlcache.New(ctx, 100*time.Millisecond)
 	if err != nil {
 		log.Fatal(err)
 	}

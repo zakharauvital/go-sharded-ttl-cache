@@ -14,10 +14,10 @@ A thread-safe sharded in-memory TTL cache in Go: 32 shards guarded by `sync.RWMu
 ## Structure
 
 ```
-main.go                       — usage example
-internal/cache/cache.go       — cache implementation
-internal/cache/cache_test.go  — tests and benchmarks (package cache_test, public API only)
-.github/workflows/ci.yml      — gofmt, go vet, golangci-lint, tests with -race
+main.go                            — usage example
+internal/ttlcache/ttlcache.go      — cache implementation
+internal/ttlcache/ttlcache_test.go — tests and benchmarks (package ttlcache_test, public API only)
+.github/workflows/ci.yml           — gofmt, go vet, golangci-lint, tests with -race
 ```
 
 ## Usage
@@ -26,7 +26,7 @@ internal/cache/cache_test.go  — tests and benchmarks (package cache_test, publ
 ctx, cancel := context.WithCancel(context.Background())
 defer cancel()
 
-c, err := cache.New(ctx, time.Second)
+c, err := ttlcache.New(ctx, time.Second)
 if err != nil {
 	log.Fatal(err)
 }
